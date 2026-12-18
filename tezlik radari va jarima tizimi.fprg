@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="tezlik radari va jarima tizimi"/>
+        <attribute name="authors" value="IT Park Bogot 7"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-18 03:33:59 "/>
+        <attribute name="created" value="SVQgUGFyayBCb2dvdCA3O0RFU0tUT1AtMDVFS0VDNTsyMDI2LTEyLTE4OyIwMzowNToyOCAiOzM0MjU="/>
+        <attribute name="edited" value="SVQgUGFyayBCb2dvdCA3O0RFU0tUT1AtMDVFS0VDNTsyMDI2LTEyLTE4OyIwMzozMzo1OSAiOzE7MzUzOA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="limit, speed, farq, jarima" type="Integer" array="False" size=""/>
+            <output expression="&quot;Ruxsat etilgan tezlikni kiriting:&quot;" newline="True"/>
+            <input variable="limit"/>
+            <output expression="&quot;Mashina tezligini kiriting:&quot;" newline="True"/>
+            <input variable="speed"/>
+            <assign variable="farq" expression="speed-limit"/>
+            <if expression="farq&lt;=0">
+                <then>
+                    <output expression="&quot;Qoida buzilmadi, oq yo'l!&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="farq &lt;= 20">
+                        <then>
+                            <assign variable="jarima" expression="375000"/>
+                            <output expression="&quot;Kichik jarima: &quot; &amp; jarima &amp; &quot; so'm&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="farq &lt;= 40">
+                                <then>
+                                    <assign variable="jarima" expression="1875000"/>
+                                    <output expression="&quot;Katta jarima: &quot; &amp; jarima &amp; &quot; so'm&quot;" newline="True"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
